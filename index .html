@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Adventure - English Learning Lab</title>
+  <!-- Tailwind CSS CDN para estilos responsivos premium -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Estilos personalizados para animaciones y scrollbars limpios */
+    .wiggling {
+      animation: wiggle 0.5s ease-in-out;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.05) rotate(3deg); }
+      75% { transform: scale(1.05) rotate(-3deg); }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-tr from-[#FEF2F2] via-[#F0FDF4] to-[#EFF6FF] text-slate-800 p-2 sm:p-4 flex flex-col justify-between font-sans select-none overflow-x-hidden">
+
+  <!-- CABECERA DE LA APP -->
+  <header class="max-w-6xl w-full mx-auto bg-white/95 border-b-4 border-sky-400 shadow-xl rounded-3xl p-3 flex flex-col sm:flex-row justify-between items-center gap-3 relative z-10">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="changeScreen('welcome')">
+      <div class="bg-gradient-to-tr from-sky-400 to-indigo-500 text-white text-2xl p-2 rounded-2xl shadow-md transform hover:rotate-12 transition-transform duration-200">
+        🦁
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-sky-600 tracking-wider animate-pulse">ANIMAL ADVENTURE</h1>
+        <p class="text-[10px] font-black text-emerald-500 uppercase tracking-widest">Interactive English Lab</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="ranger-rank" class="px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wide shadow-sm">
+        Junior Ranger 🐾
+      </span>
+      <div class="flex items-center gap-1.5 bg-amber-100 px-4 py-1.5 rounded-full border-2 border-amber-400 shadow-md">
+        <span class="text-xl animate-bounce">⭐</span>
+        <span id="star-counter" class="font-extrabold text-amber-700 text-base">0 Stars</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: ÁLBUM LATERAL + CONSOLA DE JUEGOS -->
+  <div class="max-w-6xl w-full mx-auto mt-4 grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch flex-grow">
+    
+    <!-- BARRA LATERAL: ÁLBUM DE ESTAMPAS -->
+    <aside class="bg-white/90 border-2 border-emerald-300 rounded-3xl p-3 shadow-lg flex flex-col justify-between max-h-[580px] lg:max-h-full">
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="font-black text-sm text-emerald-700 uppercase tracking-wider">✨ Sticker Album</h3>
+          <span id="sticker-ratio" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+            0 / 25
+          </span>
+        </div>
+        <p class="text-[11px] font-bold text-slate-500 mb-2 leading-tight">
+          Explore the animal kingdom to unlock gorgeous stickers!
+        </p>
+        
+        <!-- Rejilla de Estampas Dinámica -->
+        <div id="sticker-grid" class="grid grid-cols-4 gap-1.5 overflow-y-auto max-h-[260px] lg:max-h-[340px] p-1">
+          <!-- Se inyectará vía JavaScript -->
+        </div>
+      </div>
+      
+      <!-- Práctica de Pronunciación Rápida -->
+      <div class="mt-3 bg-indigo-50 rounded-2xl p-2.5 border border-indigo-100">
+        <h4 class="text-[11px] font-black text-indigo-700 uppercase mb-1 flex items-center gap-1">
+          🗣️ PRONUNCIATION PRACTICE
+        </h4>
+        <div class="flex gap-1 overflow-x-auto py-1">
+          <button onclick="playPronunciation('cat')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Cat 🗣️</button>
+          <button onclick="playPronunciation('cow')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Cow 🗣️</button>
+          <button onclick="playPronunciation('duck')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Duck 🗣️</button>
+          <button onclick="playPronunciation('lion')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Lion 🗣️</button>
+          <button onclick="playPronunciation('pig')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Pig 🗣️</button>
+          <button onclick="playPronunciation('bee')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Bee 🗣️</button>
+          <button onclick="playPronunciation('sheep')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Sheep 🗣️</button>
+          <button onclick="playPronunciation('dog')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Dog 🗣️</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONSOLA DE JUEGO PRINCIPAL (Contenedor Dinámico) -->
+    <main class="lg:col-span-3 bg-white border-4 border-sky-400 rounded-3xl shadow-2xl p-4 flex flex-col justify-between relative min-h-[460px]">
+      <!-- Lienzo para Confeti -->
+      <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none z-50 rounded-3xl" style="display: none;"></canvas>
+
+      <!-- 1. PANTALLA DE BIENVENIDA -->
+      <div id="screen-welcome" class="flex-grow flex flex-col justify-around items-center text-center p-1">
+        <div class="space-y-1">
+          <span class="text-5xl animate-bounce inline-block">🏎️🧩🔊✏️</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-emerald-600">
+            WILDLIFE PLAYGROUND
+          </h2>
+          <p class="text-slate-600 text-xs sm:text-sm font-bold max-w-xl mx-auto leading-tight">
+            Choose an activity below! Race down track roads, solve visual sliding jigsaw puzzles, spell vocabulary words, or match wild habitats!
+          </p>
+        </div>
+
+        <!-- Mapa de Progreso Visual -->
+        <div class="w-full max-w-lg h-28 my-2 relative overflow-hidden bg-gradient-to-tr from-sky-300 via-emerald-200 to-yellow-200 rounded-2xl border-2 border-sky-300 shadow-inner flex items-center justify-around">
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-sky-300 shadow">
+            <span class="text-xl">🐯</span>
+            <p class="text-[8px] font-black text-slate-700">SAFARI</p>
+          </div>
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-emerald-300 shadow">
+            <span class="text-xl">🐒</span>
+            <p class="text-[8px] font-black text-slate-700">JUNGLE</p>
+          </div>
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-blue-300 shadow">
+            <span class="text-xl">🐳</span>
+            <p class="text-[8px] font-black text-slate-700">OCEAN</p>
+          </div>
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-yellow-300 shadow">
+            <span class="text-xl">🐷</span>
+            <p class="text-[8px] font-black text-slate-700">FARM</p>
+          </div>
+        </div>
+
+        <!-- Botonera de Minijuegos -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-5 gap-2 mt-1">
+          <button onclick="initExplorer()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-emerald-700 active:border-b-0">
+            <span class="text-lg">🔍</span>
+            EXPLORER
+            <span class="text-[7px] text-emerald-100 uppercase tracking-widest">Learn Names</span>
+          </button>
+          <button onclick="initRace()" class="bg-sky-500 hover:bg-sky-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-sky-700 active:border-b-0">
+            <span class="text-lg">🏎️</span>
+            ANIMAL RACE
+            <span class="text-[7px] text-sky-100 uppercase tracking-widest">Speed Challenge</span>
+          </button>
+          <button onclick="initPuzzle(1)" class="bg-indigo-500 hover:bg-indigo-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-indigo-700 active:border-b-0">
+            <span class="text-lg">🧩</span>
+            PUZZLE
+            <span class="text-[7px] text-indigo-100 uppercase tracking-widest">Jigsaw Block</span>
+          </button>
+          <button onclick="initSpelling()" class="bg-amber-500 hover:bg-amber-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-amber-700 active:border-b-0">
+            <span class="text-lg">✏️</span>
+            SPELLING BEE
+            <span class="text-[7px] text-amber-100 uppercase tracking-widest">Build Words</span>
+          </button>
+          <button onclick="initHabitats()" class="bg-rose-500 hover:bg-rose-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-rose-700 active:border-b-0">
+            <span class="text-lg">🏡</span>
+            HABITATS
+            <span class="text-[7px] text-rose-100 uppercase tracking-widest">Sort Climates</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. PANTALLA: ANIMAL EXPLORER -->
+      <div id="screen-explorer" class="flex-grow flex flex-col justify-between hidden">
+        <!-- Filtros de Categoría -->
+        <div class="flex flex-wrap gap-1 justify-center mb-1">
+          <button onclick="filterExplorer('All')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-sky-500 text-white shadow-md">🌍 All</button>
+          <button onclick="filterExplorer('Safari')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🦁 Safari</button>
+          <button onclick="filterExplorer('Jungle')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🐒 Jungle</button>
+          <button onclick="filterExplorer('Sea')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🐳 Sea</button>
+          <button onclick="filterExplorer('Farm')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🐷 Farm</button>
+        </div>
+
+        <!-- Ficha Principal -->
+        <div class="flex flex-col sm:flex-row items-center justify-around gap-4 py-1">
+          <div class="flex flex-col items-center">
+            <div id="explorer-svg-container" class="w-36 h-36 sm:w-44 sm:h-44 p-3 rounded-3xl border-4 shadow-lg flex items-center justify-center relative transform transition-transform duration-200 hover:scale-[1.02]">
+              <!-- Inyectado dinámicamente -->
+            </div>
+            <button onclick="interactCurrentExplorer()" class="mt-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold px-6 py-2.5 rounded-2xl shadow-md flex items-center gap-2 text-xs transition-all border-b-4 border-indigo-800 active:border-b-0">
+              <span>🔊 Hear Pronunciation</span>
+            </button>
+            <div class="text-center mt-2.5">
+              <h3 id="explorer-name" class="text-2xl sm:text-3xl font-black text-slate-800 tracking-wider uppercase leading-none">---</h3>
+              <span class="inline-block bg-slate-100 text-slate-700 text-[9px] font-black px-2 py-0.5 rounded-full mt-1.5">
+                BABY: <strong id="explorer-baby" class="text-sky-500">---</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 rounded-2xl p-3 border border-sky-200 flex-grow max-w-xs text-center sm:text-left self-stretch flex flex-col justify-around">
+            <div>
+              <span class="bg-sky-200 text-sky-800 text-[8px] font-black px-2 py-0.5 rounded-full uppercase">Quick Facts</span>
+              <p id="explorer-fact" class="text-sky-900 text-[11px] font-bold mt-1.5 leading-tight">"---"</p>
+            </div>
+            <div class="mt-2 border-t border-sky-200 pt-2 flex items-center justify-between text-[11px]">
+              <span class="font-black text-sky-800 uppercase">Habitat:</span>
+              <span id="explorer-habitat" class="font-black text-sky-600 uppercase">---</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones navegación -->
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="navigateExplorer(-1)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-1.5 px-3.5 rounded-xl text-xs transition-all flex items-center gap-1 border-b-2 border-slate-300 active:border-b-0">◀ Prev</button>
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-3.5 rounded-xl text-xs transition-all border-b-2 border-rose-300 active:border-b-0">🏠 Home</button>
+          <button onclick="navigateExplorer(1)" class="bg-sky-500 hover:bg-sky-600 text-white font-black py-1.5 px-3.5 rounded-xl text-xs transition-all shadow-md border-b-2 border-sky-700 active:border-b-0">Next ▶</button>
+        </div>
+      </div>
+
+      <!-- 3. PANTALLA: CARRERA DE ANIMALES -->
+      <div id="screen-race" class="flex-grow flex flex-col justify-between hidden">
+        <!-- Pistas -->
+        <div class="bg-slate-900/95 p-3 rounded-2xl border-4 border-slate-700 relative overflow-hidden my-1 shadow-inner">
+          <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-25"></div>
+          
+          <div class="flex items-center gap-3 relative z-10 border-b-2 border-dashed border-slate-600 pb-2">
+            <span class="text-xs font-black text-emerald-400 w-12 tracking-wide">YOU:</span>
+            <div class="flex-grow bg-slate-800 h-8 rounded-full relative">
+              <div class="absolute right-0 top-0 bottom-0 w-2 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-r-full"></div>
+              <div id="player-racer" class="absolute transition-all duration-500 ease-out text-2xl" style="left: calc(0% - 16px); transform: translateY(1px);">🏎️💨</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 relative z-10 pt-2">
+            <span class="text-xs font-black text-rose-400 w-12 tracking-wide">RIVAL:</span>
+            <div class="flex-grow bg-slate-800 h-8 rounded-full relative">
+              <div class="absolute right-0 top-0 bottom-0 w-2 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-r-full"></div>
+              <div id="rival-racer" class="absolute transition-all duration-1000 ease-out text-2xl" style="left: calc(0% - 16px); transform: translateY(1px);">🐢💨</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preguntas / Opciones -->
+        <div id="race-gameplay" class="space-y-1 text-center">
+          <h3 class="text-base sm:text-lg font-black text-slate-800">What is the correct English name of this animal?</h3>
+          <div class="flex justify-center py-1">
+            <div id="race-svg-container" class="w-24 h-24 p-2 bg-slate-50 border-2 border-slate-200 rounded-2xl flex items-center justify-center">
+              <!-- SVG dinámico -->
+            </div>
+          </div>
+          <div class="flex justify-center">
+            <button id="race-sound-btn" class="bg-sky-100 hover:bg-sky-200 active:scale-95 text-sky-800 font-extrabold px-4 py-1.5 rounded-xl text-xs flex items-center gap-2 shadow-sm border border-sky-300 transition-all mb-2">
+              <span>🔊 Listen to Pronunciation</span>
+            </button>
+          </div>
+          <div id="race-options-grid" class="grid grid-cols-2 gap-2 max-w-md mx-auto">
+            <!-- Botones inyectados dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Pantalla Final de la Carrera -->
+        <div id="race-finished-panel" class="bg-amber-50 p-4 rounded-3xl border-4 border-yellow-400 text-center max-w-sm mx-auto shadow-lg animate-bounce hidden">
+          <span id="race-icon" class="text-5xl">🏆</span>
+          <h3 id="race-title" class="text-xl font-black text-slate-800 mt-2">Congratulations!</h3>
+          <p id="race-feedback" class="text-xs font-bold text-slate-600 mt-1">Feedback...</p>
+          <button onclick="restartRace()" class="mt-3 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 font-black py-2 px-6 rounded-xl text-xs shadow-md border-b-2 border-yellow-600 active:border-b-0">
+            Play Again ↺
+          </button>
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-rose-300 active:border-b-0">🏠 Exit Track</button>
+        </div>
+      </div>
+
+      <!-- 4. PANTALLA: ROMPECABEZAS MULTINIVEL -->
+      <div id="screen-puzzle" class="flex-grow flex flex-col justify-between hidden">
+        <div class="text-center mb-1">
+          <span class="bg-indigo-100 text-indigo-800 font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">Animal Jigsaw Adventure! 🧩</span>
+          <div class="flex justify-center gap-2 mt-1.5">
+            <button id="lvl-btn-1" onclick="initPuzzle(1)" class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-600 text-white">🟢 Easy</button>
+            <button id="lvl-btn-2" onclick="initPuzzle(2)" class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100">🟡 Medium</button>
+            <button id="lvl-btn-3" onclick="initPuzzle(3)" class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-50 text-indigo-700 border-indigo-200">🔴 Hard</button>
+          </div>
+        </div>
+
+        <div class="flex justify-center py-1">
+          <div id="puzzle-grid" class="grid bg-slate-100 p-2 rounded-3xl border-4 border-indigo-200 shadow-lg relative overflow-hidden w-64 h-64 sm:w-72 sm:h-72">
+            <!-- Piezas inyectadas de forma dinámica -->
+          </div>
+        </div>
+
+        <div class="flex justify-center text-center">
+          <div id="puzzle-completion-card" class="bg-emerald-50 p-2 rounded-2xl border border-emerald-300 max-w-sm shadow hidden">
+            <p id="puzzle-success-text" class="text-xs font-black text-emerald-800 uppercase leading-snug">Awesome!</p>
+            <div class="flex justify-center gap-2 mt-2">
+              <button id="puzzle-pronounce-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-[10px] flex items-center gap-1.5 shadow-md border-b-2 border-emerald-700 active:border-b-0">🔊 Pronounce</button>
+              <button id="puzzle-next-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-1.5 rounded-xl text-[10px] flex items-center gap-1.5 shadow-md border-b-2 border-indigo-800 active:border-b-0">Next Level ➔</button>
+            </div>
+          </div>
+          <span id="puzzle-guide-text" class="text-[9px] text-slate-400 font-extrabold tracking-wide">Complete the picture to hear its English name and unlock more stars!</span>
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-rose-300 active:border-b-0">🏠 Leave Puzzle</button>
+          <button onclick="reshufflePuzzle()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-black py-1.5 px-4 rounded-xl text-xs shadow-md border-b-2 border-indigo-700 active:border-b-0">Shuffle Piece ↺</button>
+        </div>
+      </div>
+
+      <!-- 5. PANTALLA: DELETREO DE PALABRAS -->
+      <div id="screen-spelling" class="flex-grow flex flex-col justify-between hidden">
+        <div class="text-center mb-1">
+          <span class="bg-amber-100 text-amber-800 font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">SPELLING BEE CHALLENGE! ✏️</span>
+          <h3 class="text-sm sm:text-base font-black text-slate-800 mt-1">Unscramble the letters to spell the animal's name correctly!</h3>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 my-2">
+          <div id="spelling-svg-container" class="w-20 h-20 bg-slate-50 border-2 border-slate-200 rounded-2xl p-1 relative flex items-center justify-center">
+            <!-- SVG dinámico -->
+          </div>
+          <div class="text-left">
+            <p class="text-[10px] uppercase font-black text-slate-400">Baby Animal:</p>
+            <p id="spelling-baby-name" class="text-xs font-black text-amber-700">---</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <button id="spelling-sound-btn" class="bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-black py-1 px-3 rounded-lg text-[10px] border border-white shadow-sm flex items-center gap-1.5">
+            <span>🔊 Hear Pronunciation</span>
+          </button>
+        </div>
+
+        <!-- Palabra que se va construyendo -->
+        <div id="spelling-built-word" class="flex justify-center items-center gap-1.5 py-2 px-4 bg-amber-50 rounded-2xl border-2 border-amber-200 max-w-sm mx-auto w-full min-h-[48px] mt-2">
+          <!-- Letras agregadas -->
+        </div>
+
+        <div id="spelling-feedback" class="p-2 rounded-xl text-center font-extrabold text-[11px] my-1 max-w-sm mx-auto w-full hidden"></div>
+
+        <!-- Teclado de Letras Revueltas -->
+        <div id="spelling-bubbles" class="flex flex-wrap gap-2 justify-center my-2">
+          <!-- Botones inyectados -->
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-3">🏠 Menu</button>
+          <button onclick="resetSpellingWord()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-1.5 px-3 rounded-xl text-xs border border-slate-300">🔄 Reset</button>
+          <button onclick="initSpelling()" class="bg-amber-500 hover:bg-amber-600 text-white font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-amber-700 active:border-b-0">Next Word ➔</button>
+        </div>
+      </div>
+
+      <!-- 6. PANTALLA: CLASIFICADOR DE HÁBITATS -->
+      <div id="screen-habitats" class="flex-grow flex flex-col justify-between hidden">
+        <!-- Indicaciones de pantalla -->
+        <div class="text-center mb-1">
+          <span class="bg-rose-100 text-rose-800 font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">Habitat Classifier! 🏡</span>
+          <h3 class="text-sm sm:text-base font-black text-slate-800 mt-1">Which climate/habitat is home for this animal?</h3>
+        </div>
+
+        <div class="flex flex-col items-center my-2">
+          <div id="habitat-svg-container" class="w-24 h-24 p-2 bg-rose-50 border-4 border-rose-300 rounded-3xl shadow-md flex items-center justify-center relative">
+            <!-- SVG dinámico -->
+          </div>
+          <button id="habitat-sound-btn" class="mt-2 bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-black px-4 py-1 rounded-xl text-[10px] border border-rose-300 flex items-center gap-1.5">
+            <span>🔊 Listen to Pronunciation</span>
+          </button>
+        </div>
+
+        <div id="habitat-feedback" class="p-2 rounded-xl text-center font-extrabold text-[11px] mb-1.5 max-w-sm mx-auto w-full hidden"></div>
+
+        <div class="grid grid-cols-2 gap-2 max-w-md mx-auto w-full my-1">
+          <button onclick="selectHabitat('Safari')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-yellow-400 bg-yellow-50 text-yellow-800 hover:bg-yellow-100">
+            <span class="text-base">🦁</span><span>SAFARI</span>
+          </button>
+          <button onclick="selectHabitat('Jungle')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">
+            <span class="text-base">🐒</span><span>JUNGLE</span>
+          </button>
+          <button onclick="selectHabitat('Sea')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-blue-400 bg-blue-50 text-blue-800 hover:bg-blue-100">
+            <span class="text-base">🐳</span><span>SEA</span>
+          </button>
+          <button onclick="selectHabitat('Farm')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-pink-400 bg-pink-50 text-pink-800 hover:bg-pink-100">
+            <span class="text-base">🐷</span><span>FARM</span>
+          </button>
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-3 rounded-xl text-xs">🏠 Menu</button>
+          <button onclick="initHabitats()" class="bg-rose-500 hover:bg-rose-600 text-white font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-rose-700 active:border-b-0">Next Animal ➔</button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- CONSEJOS EN EL PIE DE PÁGINA -->
+  <footer class="max-w-6xl w-full mx-auto text-center mt-3 bg-amber-50/80 border border-amber-200 rounded-2xl p-2">
+    <p class="text-[10px] font-black text-amber-800 uppercase tracking-wider animate-pulse">
+      💡 PRO WILDLIFE TIP: Win Star medals in puzzles and race courses to raise your Ranger score and unlock more sticker badges! 🗺️
+    </p>
+  </footer>
+
+  <!-- SCRIPT CON LA BASE DE DATOS Y LÓGICA DE JUEGOS COMPLETA -->
+  <script>
+    // --- BASE DE DATOS DE ANIMALES EN SVG ---
+    const ANIMAL_DATABASE = [
+      {
+        id: 'lion',
+        name: 'Lion',
+        category: 'Safari',
+        babyName: 'Cub',
+        fact: 'Lions live in family groups called prides!',
+        soundType: 'roar',
+        onomatopoeia: 'Roar!',
+        color: '#F59E0B',
+        bgColor: 'bg-amber-100',
+        borderColor: 'border-amber-400',
+        textColor: 'text-amber-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBBF24" /><path d="M 50 12 C 30 12 12 30 12 50 C 12 70 30 88 50 88 C 70 88 88 70 88 50 C 88 30 70 12 50 12 Z" fill="#D97706" /><circle cx="50" cy="52" r="28" fill="#F59E0B" /><circle cx="32" cy="30" r="8" fill="#D97706" /><circle cx="32" cy="30" r="5" fill="#FBBF24" /><circle cx="68" cy="30" r="8" fill="#D97706" /><circle cx="68" cy="30" r="5" fill="#FBBF24" /><circle cx="40" cy="45" r="4" fill="#1F2937" /><circle cx="60" cy="45" r="4" fill="#1F2937" /><circle cx="38" cy="43" r="1.5" fill="#FFFFFF" /><circle cx="58" cy="43" r="1.5" fill="#FFFFFF" /><circle cx="36" cy="54" r="3" fill="#FCA5A5" opacity="0.6" /><circle cx="64" cy="54" r="3" fill="#FCA5A5" opacity="0.6" /><ellipse cx="50" cy="56" rx="8" ry="6" fill="#FEF3C7" /><polygon points="50,54 46,50 54,50" fill="#1F2937" /><path d="M 47 57 Q 50 61 53 57" stroke="#1F2937" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'elephant',
+        name: 'Elephant',
+        category: 'Safari',
+        babyName: 'Calf',
+        fact: 'Elephants communicate using low-frequency rumbles!',
+        soundType: 'trumpet',
+        onomatopoeia: 'Pawooo!',
+        color: '#9CA3AF',
+        bgColor: 'bg-gray-100',
+        borderColor: 'border-gray-400',
+        textColor: 'text-gray-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#9CA3AF" /><ellipse cx="22" cy="45" rx="14" ry="20" fill="#7B808A" /><ellipse cx="22" cy="45" rx="9" ry="14" fill="#FCA5A5" opacity="0.5" /><ellipse cx="78" cy="45" rx="14" ry="20" fill="#7B808A" /><ellipse cx="78" cy="45" rx="9" ry="14" fill="#FCA5A5" opacity="0.5" /><ellipse cx="50" cy="48" rx="20" ry="18" fill="#9CA3AF" /><circle cx="42" cy="42" r="3.5" fill="#1F2937" /><circle cx="58" cy="42" r="3.5" fill="#1F2937" /><circle cx="40" cy="40" r="1.2" fill="#FFFFFF" /><circle cx="56" cy="40" r="1.2" fill="#FFFFFF" /><path d="M 50 50 Q 50 72 42 74 Q 38 74 38 70 Q 38 67 43 67" stroke="#9CA3AF" strokeWidth="9" fill="none" strokeLinecap="round" /><path d="M 42 53 Q 40 58 35 56" stroke="#FFFFFF" strokeWidth="3.5" fill="none" strokeLinecap="round" /><path d="M 58 53 Q 60 58 65 56" stroke="#FFFFFF" strokeWidth="3.5" fill="none" strokeLinecap="round" /></svg>`
+      },
+      {
+        id: 'frog',
+        name: 'Frog',
+        category: 'Jungle',
+        babyName: 'Tadpole',
+        fact: 'Frogs drink water through their special skin!',
+        soundType: 'croak',
+        onomatopoeia: 'Ribbit, Ribbit!',
+        color: '#10B981',
+        bgColor: 'bg-emerald-100',
+        borderColor: 'border-emerald-400',
+        textColor: 'text-emerald-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#34D399" /><circle cx="36" cy="30" r="11" fill="#34D399" /><circle cx="36" cy="30" r="8" fill="#FFFFFF" /><circle cx="36" cy="30" r="4" fill="#111827" /><circle cx="38" cy="28" r="1.5" fill="#FFFFFF" /><circle cx="64" cy="30" r="11" fill="#34D399" /><circle cx="64" cy="30" r="8" fill="#FFFFFF" /><circle cx="64" cy="30" r="4" fill="#111827" /><circle cx="66" cy="28" r="1.5" fill="#FFFFFF" /><ellipse cx="50" cy="56" rx="26" ry="20" fill="#10B981" /><ellipse cx="50" cy="58" rx="18" ry="14" fill="#A7F3D0" /><path d="M 36 54 Q 50 68 64 54" stroke="#065F46" strokeWidth="3.5" strokeLinecap="round" fill="none" /><circle cx="30" cy="50" r="3.5" fill="#F472B6" opacity="0.7" /><circle cx="70" cy="50" r="3.5" fill="#F472B6" opacity="0.7" /></svg>`
+      },
+      {
+        id: 'penguin',
+        name: 'Penguin',
+        category: 'Sea',
+        babyName: 'Chick',
+        fact: 'Penguins can stay underwater for up to 20 minutes!',
+        soundType: 'chirp',
+        onomatopoeia: 'Honk, Honk!',
+        color: '#3B82F6',
+        bgColor: 'bg-blue-100',
+        borderColor: 'border-blue-400',
+        textColor: 'text-blue-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#1E2937" /><ellipse cx="50" cy="54" rx="20" ry="24" fill="#FFFFFF" /><circle cx="40" cy="36" r="3.5" fill="#1F2937" /><circle cx="60" cy="36" r="3.5" fill="#1F2937" /><circle cx="39" cy="34" r="1" fill="#FFFFFF" /><circle cx="59" cy="34" r="1" fill="#FFFFFF" /><polygon points="50,39 44,45 56,45" fill="#F59E0B" /><circle cx="34" cy="42" r="2.5" fill="#FCA5A5" opacity="0.6" /><circle cx="66" cy="42" r="2.5" fill="#FCA5A5" opacity="0.6" /><path d="M 22 45 Q 12 55 18 65 Q 26 55 24 45" fill="#111827" /><path d="M 78 45 Q 88 55 82 65 Q 74 55 76 45" fill="#111827" /><ellipse cx="40" cy="78" rx="6" ry="3.5" fill="#F59E0B" /><ellipse cx="60" cy="78" rx="6" ry="3.5" fill="#F59E0B" /></svg>`
+      },
+      {
+        id: 'monkey',
+        name: 'Monkey',
+        category: 'Jungle',
+        babyName: 'Infant',
+        fact: 'Monkeys can understand basic patterns and numbers!',
+        soundType: 'screech',
+        onomatopoeia: 'Oo oo aa aa!',
+        color: '#8B5CF6',
+        bgColor: 'bg-purple-100',
+        borderColor: 'border-purple-400',
+        textColor: 'text-purple-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#78350F" /><circle cx="20" cy="46" r="9" fill="#78350F" /><circle cx="20" cy="46" r="5" fill="#FDBA74" /><circle cx="80" cy="46" r="9" fill="#78350F" /><circle cx="80" cy="46" r="5" fill="#FDBA74" /><path d="M 50 28 C 40 28 32 36 32 46 C 32 54 38 62 50 62 C 62 62 68 54 68 46 C 68 36 60 28 50 28 Z" fill="#FDBA74" /><circle cx="42" cy="38" r="8" fill="#FDBA74" /><circle cx="58" cy="38" r="8" fill="#FDBA74" /><circle cx="42" cy="40" r="3" fill="#1F2937" /><circle cx="58" cy="40" r="3" fill="#1F2937" /><circle cx="41" cy="38" r="1" fill="#FFFFFF" /><circle cx="57" cy="38" r="1" fill="#FFFFFF" /><circle cx="50" cy="48" r="2" fill="#78350F" /><path d="M 42 51 Q 50 58 58 51" stroke="#78350F" strokeWidth="2.5" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'panda',
+        name: 'Panda',
+        category: 'Jungle',
+        babyName: 'Cub',
+        fact: 'Newborn pandas are smaller than a stick of butter!',
+        soundType: 'growl',
+        onomatopoeia: 'Grrr!',
+        color: '#374151',
+        bgColor: 'bg-stone-100',
+        borderColor: 'border-stone-400',
+        textColor: 'text-stone-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="2" /><circle cx="25" cy="25" r="9.5" fill="#1F2937" /><circle cx="75" cy="25" r="9.5" fill="#1F2937" /><ellipse cx="38" cy="46" rx="7" ry="10" transform="rotate(-15 38 46)" fill="#1F2937" /><ellipse cx="62" cy="46" rx="7" ry="10" transform="rotate(15 62 46)" fill="#1F2937" /><circle cx="38" cy="44" r="3.5" fill="#FFFFFF" /><circle cx="62" cy="44" r="3.5" fill="#FFFFFF" /><circle cx="38" cy="44" r="2" fill="#111827" /><circle cx="62" cy="44" r="2" fill="#111827" /><circle cx="39" cy="43" r="0.8" fill="#FFFFFF" /><circle cx="63" cy="43" r="0.8" fill="#FFFFFF" /><ellipse cx="50" cy="55" rx="5" ry="3.5" fill="#1F2937" /><path d="M 45 59 Q 50 63 55 59" stroke="#1F2937" strokeWidth="2" strokeLinecap="round" fill="none" /><circle cx="28" cy="56" r="3" fill="#F472B6" opacity="0.5" /><circle cx="72" cy="56" r="3" fill="#F472B6" opacity="0.5" /></svg>`
+      },
+      {
+        id: 'bee',
+        name: 'Bee',
+        category: 'Farm',
+        babyName: 'Larva',
+        fact: 'Bees carry pollen on their hairy legs back to the hive!',
+        soundType: 'buzz',
+        onomatopoeia: 'Buzzz!',
+        color: '#FBBF24',
+        bgColor: 'bg-yellow-50',
+        borderColor: 'border-yellow-400',
+        textColor: 'text-yellow-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBBF24" /><ellipse cx="35" cy="24" rx="10" ry="16" transform="rotate(-30 35 24)" fill="#E0F2FE" fillOpacity="0.75" stroke="#38BDF8" strokeWidth="1.5" /><ellipse cx="65" cy="24" rx="10" ry="16" transform="rotate(30 65 24)" fill="#E0F2FE" fillOpacity="0.75" stroke="#38BDF8" strokeWidth="1.5" /><path d="M 22 42 Q 50 38 78 42 L 78 48 Q 50 44 22 48 Z" fill="#1F2937" /><path d="M 16 56 Q 50 52 84 56 L 82 62 Q 50 58 18 62 Z" fill="#1F2937" /><path d="M 42 22 Q 38 14 34 16" stroke="#1F2937" strokeWidth="2" fill="none" strokeLinecap="round" /><path d="M 58 22 Q 62 14 66 16" stroke="#1F2937" strokeWidth="2" fill="none" strokeLinecap="round" /><circle cx="34" cy="16" r="2" fill="#1F2937" /><circle cx="66" cy="16" r="2" fill="#1F2937" /><circle cx="38" cy="33" r="4.5" fill="#111827" /><circle cx="62" cy="33" r="4.5" fill="#111827" /><circle cx="36" cy="31" r="1.5" fill="#FFFFFF" /><circle cx="60" cy="31" r="1.5" fill="#FFFFFF" /><path d="M 46 38 Q 50 42 54 38" stroke="#111827" strokeWidth="2.5" strokeLinecap="round" fill="none" /><polygon points="50,91 46,81 54,81" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'pig',
+        name: 'Pig',
+        category: 'Farm',
+        babyName: 'Piglet',
+        fact: 'Pigs are highly social and build cozy nests to sleep!',
+        soundType: 'oink',
+        onomatopoeia: 'Oink, Oink!',
+        color: '#F472B6',
+        bgColor: 'bg-pink-100',
+        borderColor: 'border-pink-400',
+        textColor: 'text-pink-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBCFE8" /><polygon points="22,22 14,38 32,32" fill="#F472B6" /><polygon points="78,22 86,38 68,32" fill="#F472B6" /><circle cx="38" cy="40" r="3.5" fill="#1F2937" /><circle cx="62" cy="40" r="3.5" fill="#1F2937" /><circle cx="36" cy="38" r="1" fill="#FFFFFF" /><circle cx="60" cy="38" r="1" fill="#FFFFFF" /><ellipse cx="50" cy="55" rx="12" ry="9" fill="#F472B6" /><circle cx="46" cy="55" r="2.5" fill="#BE185D" /><circle cx="54" cy="55" r="2.5" fill="#BE185D" /><path d="M 44 68 Q 50 72 56 68" stroke="#BE185D" strokeWidth="2" strokeLinecap="round" fill="none" /><circle cx="28" cy="50" r="4" fill="#F43F5E" opacity="0.3" /><circle cx="72" cy="50" r="4" fill="#F43F5E" opacity="0.3" /></svg>`
+      },
+      {
+        id: 'shark',
+        name: 'Shark',
+        category: 'Sea',
+        babyName: 'Pup',
+        fact: 'Sharks have multiple rows of teeth that constantly regrow!',
+        soundType: 'splash',
+        onomatopoeia: 'Splash!',
+        color: '#06B6D4',
+        bgColor: 'bg-cyan-100',
+        borderColor: 'border-cyan-400',
+        textColor: 'text-cyan-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#22D3EE" /><path d="M 50 20 Q 35 5 28 15 Q 38 28 50 32 Z" fill="#06B6D4" transform="rotate(-30 50 20)" /><ellipse cx="50" cy="56" rx="26" ry="18" fill="#06B6D4" /><ellipse cx="50" cy="62" rx="22" ry="12" fill="#F0FDFA" /><circle cx="62" cy="48" r="3.5" fill="#111827" /><circle cx="60" cy="46" r="1" fill="#FFFFFF" /><path d="M 48 58 Q 58 66 68 56" stroke="#111827" strokeWidth="2" strokeLinecap="round" fill="none" /><polygon points="54,59 56,63 58,59" fill="#FFFFFF" /><polygon points="59,60 61,64 63,60" fill="#FFFFFF" /><path d="M 36 48 Q 33 53 36 58" stroke="#0891B2" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M 41 49 Q 38 53 41 57" stroke="#0891B2" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'fox',
+        name: 'Fox',
+        category: 'Jungle',
+        babyName: 'Kit',
+        fact: 'Foxes can run up to 30 miles per hour!',
+        soundType: 'bark',
+        onomatopoeia: 'Woof, Woof!',
+        color: '#F97316',
+        bgColor: 'bg-orange-100',
+        borderColor: 'border-orange-400',
+        textColor: 'text-orange-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FB923C" /><polygon points="20,20 16,42 36,34" fill="#EA580C" /><polygon points="24,24 20,38 32,32" fill="#FDF4E3" /><polygon points="80,20 84,42 64,34" fill="#EA580C" /><polygon points="76,24 80,38 68,32" fill="#FDF4E3" /><ellipse cx="32" cy="60" rx="14" ry="12" fill="#FDF4E3" /><ellipse cx="68" cy="60" rx="14" ry="12" fill="#FDF4E3" /><polygon points="50,70 30,46 70,46" fill="#FB923C" /><ellipse cx="38" cy="46" rx="4.5" ry="3.5" fill="#1F2937" /><ellipse cx="62" cy="46" rx="4.5" ry="3.5" fill="#1F2937" /><circle cx="37" cy="45" r="1.2" fill="#FFFFFF" /><circle cx="61" cy="45" r="1.2" fill="#FFFFFF" /><circle cx="50" cy="68" r="3.5" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'koala',
+        name: 'Koala',
+        category: 'Jungle',
+        babyName: 'Joey',
+        fact: 'Koalas have unique fingerprints just like humans!',
+        soundType: 'grunt',
+        onomatopoeia: 'Snort!',
+        color: '#9CA3AF',
+        bgColor: 'bg-neutral-100',
+        borderColor: 'border-neutral-400',
+        textColor: 'text-neutral-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#9CA3AF" /><circle cx="20" cy="36" r="14" fill="#9CA3AF" /><circle cx="20" cy="36" r="9" fill="#F3F4F6" /><circle cx="80" cy="36" r="14" fill="#9CA3AF" /><circle cx="80" cy="36" r="9" fill="#F3F4F6" /><path d="M 12 24 L 20 28" stroke="#D1D5DB" strokeWidth="2" /><path d="M 88 24 L 80 28" stroke="#D1D5DB" strokeWidth="2" /><circle cx="38" cy="48" r="3.5" fill="#111827" /><circle cx="62" cy="48" r="3.5" fill="#111827" /><circle cx="36" cy="46" r="1" fill="#FFFFFF" /><circle cx="60" cy="46" r="1" fill="#FFFFFF" /><ellipse cx="50" cy="54" rx="7.5" ry="11" fill="#1F2937" /><path d="M 46 68 Q 50 71 54 68" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" fill="none" /><circle cx="31" cy="56" r="3" fill="#FCA5A5" opacity="0.5" /><circle cx="69" cy="56" r="3" fill="#FCA5A5" opacity="0.5" /></svg>`
+      },
+      {
+        id: 'owl',
+        name: 'Owl',
+        category: 'Farm',
+        babyName: 'Owlet',
+        fact: 'Owl feathers are super soft to allow silent flight!',
+        soundType: 'hoot',
+        onomatopoeia: 'Hoot, Hoot!',
+        color: '#D97706',
+        bgColor: 'bg-amber-50',
+        borderColor: 'border-amber-500',
+        textColor: 'text-amber-900',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#B45309" /><polygon points="22,25 14,12 34,22" fill="#78350F" /><polygon points="78,25 86,12 66,22" fill="#78350F" /><circle cx="36" cy="44" r="11" fill="#FBBF24" /><circle cx="36" cy="44" r="8" fill="#FFFFFF" /><circle cx="36" cy="44" r="4.5" fill="#1F2937" /><circle cx="38" cy="42" r="1.5" fill="#FFFFFF" /><circle cx="64" cy="44" r="11" fill="#FBBF24" /><circle cx="64" cy="44" r="8" fill="#FFFFFF" /><circle cx="64" cy="44" r="4.5" fill="#1F2937" /><circle cx="66" cy="42" r="1.5" fill="#FFFFFF" /><polygon points="50,48 46,56 54,56" fill="#D97706" /><ellipse cx="50" cy="68" rx="18" ry="12" fill="#F59E0B" /><path d="M 44 65 L 47 68 L 50 65 M 50 65 L 53 68 L 56 65" stroke="#78350F" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M 41 71 L 44 74 L 47 71 M 53 71 L 56 74 L 59 71" stroke="#78350F" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'cat',
+        name: 'Cat',
+        category: 'Farm',
+        babyName: 'Kitten',
+        fact: 'Cats can make over 100 different vocal sounds!',
+        soundType: 'meow',
+        onomatopoeia: 'Meow!',
+        color: '#F43F5E',
+        bgColor: 'bg-rose-50',
+        borderColor: 'border-rose-400',
+        textColor: 'text-rose-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FDA4AF" /><polygon points="20,25 15,5 38,20" fill="#F43F5E" /><polygon points="80,25 85,5 62,20" fill="#F43F5E" /><ellipse cx="34" cy="45" rx="7" ry="10" fill="#FFFFFF" /><ellipse cx="66" cy="45" rx="7" ry="10" fill="#FFFFFF" /><circle cx="34" cy="45" r="3.5" fill="#1F2937" /><circle cx="66" cy="45" r="3.5" fill="#1F2937" /><polygon points="50,56 45,51 55,51" fill="#E11D48" /><path d="M 45 61 Q 50 66 55 61" stroke="#4C0519" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M 25 56 L 10 54 M 25 61 L 8 62 M 75 56 L 90 54 M 75 61 L 92 62" stroke="#4C0519" strokeWidth="1.5" strokeLinecap="round" /></svg>`
+      },
+      {
+        id: 'cow',
+        name: 'Cow',
+        category: 'Farm',
+        babyName: 'Calf',
+        fact: 'Cows have a great memory and can remember their friends!',
+        soundType: 'moo',
+        onomatopoeia: 'Moo!',
+        color: '#475569',
+        bgColor: 'bg-slate-100',
+        borderColor: 'border-slate-400',
+        textColor: 'text-slate-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="2" /><path d="M 20 30 Q 30 20 40 40 Q 25 65 20 30 Z" fill="#334155" /><path d="M 80 40 Q 65 65 70 75 Q 85 65 80 40 Z" fill="#334155" /><ellipse cx="50" cy="62" rx="25" ry="16" fill="#F1F5F9" /><circle cx="35" cy="44" r="5" fill="#334155" /><circle cx="65" cy="44" r="5" fill="#334155" /><ellipse cx="50" cy="62" rx="14" ry="9" fill="#FDA4AF" opacity="0.7" /><circle cx="43" cy="60" r="2.5" fill="#475569" /><circle cx="57" cy="60" r="2.5" fill="#475569" /></svg>`
+      },
+      {
+        id: 'duck',
+        name: 'Duck',
+        category: 'Farm',
+        babyName: 'Duckling',
+        fact: 'Duck feathers are highly waterproof due to natural oils!',
+        soundType: 'quack',
+        onomatopoeia: 'Quack, Quack!',
+        color: '#0EA5E9',
+        bgColor: 'bg-sky-50',
+        borderColor: 'border-sky-400',
+        textColor: 'text-sky-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FDE047" /><circle cx="42" cy="40" r="4" fill="#0F172A" /><circle cx="40" cy="38" r="1" fill="#FFFFFF" /><ellipse cx="64" cy="50" rx="16" ry="10" fill="#F97316" /><path d="M 64 50 Q 82 50 82 43 Q 76 36 64 42" fill="#F97316" /><ellipse cx="44" cy="64" rx="22" ry="14" fill="#FACC15" /></svg>`
+      },
+      {
+        id: 'sheep',
+        name: 'Sheep',
+        category: 'Farm',
+        babyName: 'Lamb',
+        fact: 'Sheep have a field of vision of around 300 degrees!',
+        soundType: 'baa',
+        onomatopoeia: 'Baa!',
+        color: '#10B981',
+        bgColor: 'bg-emerald-50',
+        borderColor: 'border-emerald-300',
+        textColor: 'text-emerald-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#E2E8F0" /><circle cx="35" cy="40" r="12" fill="#F8FAFC" /><circle cx="65" cy="40" r="12" fill="#F8FAFC" /><circle cx="50" cy="60" r="15" fill="#F8FAFC" /><circle cx="50" cy="45" r="15" fill="#F8FAFC" /><ellipse cx="50" cy="48" rx="10" ry="12" fill="#FCA5A5" /><ellipse cx="38" cy="44" rx="3" ry="6" transform="rotate(-30 38 44)" fill="#F59E0B" /><ellipse cx="62" cy="44" rx="3" ry="6" transform="rotate(30 62 44)" fill="#F59E0B" /><circle cx="46" cy="45" r="2" fill="#1F2937" /><circle cx="54" cy="45" r="2" fill="#1F2937" /><path d="M 47 53 Q 50 56 53 53" stroke="#1F2937" strokeWidth="1.5" fill="none" /></svg>`
+      },
+      {
+        id: 'horse',
+        name: 'Horse',
+        category: 'Farm',
+        babyName: 'Foal',
+        fact: 'Horses can sleep both standing up and lying down!',
+        soundType: 'neigh',
+        onomatopoeia: 'Neigh!',
+        color: '#B45309',
+        bgColor: 'bg-amber-100',
+        borderColor: 'border-amber-500',
+        textColor: 'text-amber-900',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#D97706" /><ellipse cx="50" cy="62" rx="14" ry="12" fill="#F59E0B" /><polygon points="35,32 30,12 42,22" fill="#78350F" /><polygon points="65,32 70,12 58,22" fill="#78350F" /><circle cx="40" cy="42" r="3" fill="#1F2937" /><circle cx="60" cy="42" r="3" fill="#1F2937" /><circle cx="44" cy="62" r="2" fill="#1F2937" /><circle cx="56" cy="62" r="2" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'chicken',
+        name: 'Chicken',
+        category: 'Farm',
+        babyName: 'Chick',
+        fact: 'Chickens can remember over 100 different faces!',
+        soundType: 'cluck',
+        onomatopoeia: 'Cluck!',
+        color: '#EF4444',
+        bgColor: 'bg-rose-100',
+        borderColor: 'border-rose-400',
+        textColor: 'text-rose-900',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="2" /><circle cx="50" cy="18" r="8" fill="#EF4444" /><circle cx="42" cy="22" r="6" fill="#EF4444" /><circle cx="58" cy="22" r="6" fill="#EF4444" /><circle cx="50" cy="45" r="24" fill="#F1F5F9" /><polygon points="50,42 42,52 58,52" fill="#F59E0B" /><ellipse cx="50" cy="56" rx="5" ry="8" fill="#EF4444" /><circle cx="42" cy="38" r="3" fill="#1F2937" /><circle cx="58" cy="38" r="3" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'dog',
+        name: 'Dog',
+        category: 'Farm',
+        babyName: 'Puppy',
+        fact: 'A dog’s sense of smell is 40,000 times stronger than ours!',
+        soundType: 'bark',
+        onomatopoeia: 'Woof, Woof!',
+        color: '#854D0E',
+        bgColor: 'bg-amber-50',
+        borderColor: 'border-amber-400',
+        textColor: 'text-amber-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#A16207" /><ellipse cx="20" cy="42" rx="7" ry="14" fill="#713F12" /><ellipse cx="80" cy="42" rx="7" ry="14" fill="#713F12" /><ellipse cx="50" cy="58" rx="12" ry="10" fill="#FEF08A" /><ellipse cx="50" cy="52" rx="4" ry="3" fill="#1F2937" /><circle cx="38" cy="40" r="3" fill="#1F2937" /><circle cx="62" cy="40" r="3" fill="#1F2937" /><path d="M 45 62 Q 50 66 55 62" stroke="#1F2937" strokeWidth="2" fill="none" /></svg>`
+      },
+      {
+        id: 'tiger',
+        name: 'Tiger',
+        category: 'Jungle',
+        babyName: 'Cub',
+        fact: 'No two tigers have the exact same stripe pattern!',
+        soundType: 'growl',
+        onomatopoeia: 'Grrr!',
+        color: '#EA580C',
+        bgColor: 'bg-orange-100',
+        borderColor: 'border-orange-500',
+        textColor: 'text-orange-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F97316" /><path d="M 12 40 L 26 44 L 12 48 Z" fill="#1F2937" /><path d="M 88 40 L 74 44 L 88 48 Z" fill="#1F2937" /><path d="M 50 12 L 46 25 L 54 25 Z" fill="#1F2937" /><circle cx="36" cy="42" r="3.5" fill="#1F2937" /><circle cx="64" cy="42" r="3.5" fill="#1F2937" /><ellipse cx="50" cy="58" rx="10" ry="8" fill="#F8FAFC" /><polygon points="50,54 46,50 54,50" fill="#1F2937" /><path d="M 46 58 Q 50 62 54 58" stroke="#1F2937" strokeWidth="2" fill="none" /></svg>`
+      },
+      {
+        id: 'snake',
+        name: 'Snake',
+        category: 'Jungle',
+        babyName: 'Snakelet',
+        fact: 'Snakes smell with their tongues instead of their noses!',
+        soundType: 'hiss',
+        onomatopoeia: 'Hiss!',
+        color: '#15803D',
+        bgColor: 'bg-green-100',
+        borderColor: 'border-green-500',
+        textColor: 'text-green-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#22C55E" /><path d="M 50 16 A 34 34 0 1 0 84 50 A 24 24 0 1 0 50 74" fill="none" stroke="#15803D" strokeWidth="12" strokeLinecap="round" /><circle cx="50" cy="44" r="14" fill="#22C55E" stroke="#15803D" strokeWidth="3" /><circle cx="44" cy="40" r="2.5" fill="#1F2937" /><circle cx="56" cy="40" r="2.5" fill="#1F2937" /><path d="M 50 52 L 50 62 L 47 66 M 50 62 L 53 66" stroke="#EF4444" strokeWidth="2" fill="none" /></svg>`
+      },
+      {
+        id: 'dolphin',
+        name: 'Dolphin',
+        category: 'Sea',
+        babyName: 'Calf',
+        fact: 'Dolphins sleep with only one half of their brain!',
+        soundType: 'click',
+        onomatopoeia: 'Click!',
+        color: '#0284C7',
+        bgColor: 'bg-sky-100',
+        borderColor: 'border-sky-400',
+        textColor: 'text-sky-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#38BDF8" /><path d="M 22 62 Q 50 22 78 52 Q 62 48 42 72 Z" fill="#0284C7" /><path d="M 44 32 Q 40 18 32 25 Q 44 28 44 32 Z" fill="#0284C7" /><circle cx="68" cy="44" r="2.5" fill="#1F2937" /><path d="M 72 48 Q 68 52 64 48" stroke="#1F2937" strokeWidth="1.5" fill="none" /></svg>`
+      },
+      {
+        id: 'whale',
+        name: 'Whale',
+        category: 'Sea',
+        babyName: 'Calf',
+        fact: 'Blue whales are the largest animals to ever live!',
+        soundType: 'sing',
+        onomatopoeia: 'Awooo!',
+        color: '#1E3A8A',
+        bgColor: 'bg-indigo-100',
+        borderColor: 'border-indigo-400',
+        textColor: 'text-indigo-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#1E3A8A" /><ellipse cx="46" cy="55" rx="26" ry="18" fill="#3B82F6" /><path d="M 68 55 L 82 45 L 82 65 Z" fill="#3B82F6" /><circle cx="34" cy="48" r="3" fill="#1F2937" /><path d="M 32 58 Q 42 66 52 58" stroke="#1F2937" strokeWidth="2.5" fill="none" strokeLinecap="round" /><path d="M 46 36 L 46 22 M 42 25 Q 46 15 50 25" stroke="#93C5FD" strokeWidth="3" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'zebra',
+        name: 'Zebra',
+        category: 'Safari',
+        babyName: 'Foal',
+        fact: 'Zebra stripes act as a natural bug repellent!',
+        soundType: 'whinny',
+        onomatopoeia: 'Brai!',
+        color: '#0F172A',
+        bgColor: 'bg-slate-100',
+        borderColor: 'border-slate-400',
+        textColor: 'text-slate-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2" /><path d="M 22 25 Q 50 30 78 25 M 18 42 Q 50 48 82 42 M 16 58 Q 50 64 84 58 M 18 72 Q 50 78 82 72" stroke="#0F172A" strokeWidth="6" fill="none" /><polygon points="35,28 28,10 40,20" fill="#0F172A" /><polygon points="65,28 72,10 60,20" fill="#0F172A" /><ellipse cx="50" cy="68" rx="14" ry="10" fill="#0F172A" /><circle cx="38" cy="44" r="3.5" fill="#1F2937" /><circle cx="62" cy="44" r="3.5" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'giraffe',
+        name: 'Giraffe',
+        category: 'Safari',
+        babyName: 'Calf',
+        fact: 'Giraffes only need about 30 minutes of sleep a day!',
+        soundType: 'hum',
+        onomatopoeia: 'Hummm!',
+        color: '#CA8A04',
+        bgColor: 'bg-yellow-100',
+        borderColor: 'border-yellow-400',
+        textColor: 'text-yellow-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FACC15" /><circle cx="35" cy="52" r="5" fill="#A16207" /><circle cx="65" cy="48" r="6" fill="#A16207" /><circle cx="48" cy="68" r="8" fill="#A16207" /><ellipse cx="28" cy="24" rx="4" ry="12" transform="rotate(-30 28 24)" fill="#FACC15" /><ellipse cx="72" cy="24" rx="4" ry="12" transform="rotate(30 72 24)" fill="#FACC15" /><rect x="42" y="10" width="3" height="12" rx="1.5" fill="#A16207" /><rect x="55" y="10" width="3" height="12" rx="1.5" fill="#A16207" /><circle cx="43.5" cy="9" r="2.5" fill="#A16207" /><circle cx="56.5" cy="9" r="2.5" fill="#A16207" /><ellipse cx="50" cy="42" rx="14" ry="18" fill="#FACC15" /><ellipse cx="50" cy="50" rx="10" ry="8" fill="#FEF08A" /><circle cx="42" cy="36" r="3" fill="#1F2937" /><circle cx="58" cy="36" r="3" fill="#1F2937" /></svg>`
+      }
+    ];
+
+    const MOTIVATIONAL_PHRASES = [
+      "Incredible! That was perfect! 🎉",
+      "Superb! You are a zoology master! 🦁",
+      "Fantastic! Keep up the brilliant work! 🚀",
+      "Wow! Spot on! Your ears are sharp! 👂✨",
+      "Brilliant! Awesome speed! 🏎️",
+      "Amazing job! You matched it perfectly! 🌈",
+      "You are doing so great! Keep it up! 🏆"
+    ];
+
+    // --- VARIABLES DE ESTADO LOCAL ---
+    let stars = parseInt(localStorage.getItem('animal_stars_v3') || '0', 10);
+    let unlockedAnimals = JSON.parse(localStorage.getItem('unlocked_animals_v3') || '["lion", "elephant", "frog", "sheep", "horse"]');
+    
+    let currentScreen = 'welcome';
+    
+    // Estados del Explorador
+    let explorerCategory = 'All';
+    let explorerIndex = 0;
+    let filteredExplorerList = [...ANIMAL_DATABASE];
+
+    // Estados de la Carrera
+    let raceQuestion = null;
+    let playerDistance = 0;
+    let rivalDistance = 0;
+    let rivalInterval = null;
+    let raceFinished = false;
+
+    // Estados del Rompecabezas
+    let puzzleAnimal = null;
+    let puzzleLevel = 1;
+    let puzzlePieces = [];
+    let selectedPieceIndex = null;
+    let puzzleCompleted = false;
+
+    // Estados de Deletreo
+    let spellingQuestion = null;
+    let scrambledLetters = [];
+    let builtWord = "";
+    let spellingCompleted = false;
+
+    // Estados de Hábitats
+    let habitatQuestion = null;
+    let habitatCompleted = false;
+
+    // --- SÍNTESIS DE VOZ (PRONUNCIACIÓN DE NOMBRE DE ANIMAL) ---
+    function playPronunciation(animalId) {
+      const animal = ANIMAL_DATABASE.find(a => a.id === animalId);
+      if (!animal) return;
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(animal.name); // Pronuncia el nombre en inglés directamente
+        utterance.lang = 'en-US'; // Inglés de Estados Unidos
+        utterance.pitch = 1.1; // Tono amigable para niños
+        utterance.rate = 0.82; // Velocidad cómoda para el aprendizaje del idioma
+        window.speechSynthesis.speak(utterance);
+      }
+      
+      // Desbloqueo automático al interactuar
+      unlockAnimal(animalId);
+    }
+
+    // --- SISTEMA DE LOGROS & ESTRELLAS ---
+    function updateStarsAndRank(amount) {
+      stars += amount;
+      localStorage.setItem('animal_stars_v3', stars);
+      document.getElementById('star-counter').innerText = `${stars} Stars`;
+
+      // Calcular Rango
+      const rankEl = document.getElementById('ranger-rank');
+      rankEl.className = "px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wide shadow-sm ";
+      if (stars < 30) {
+        rankEl.innerText = 'Junior Ranger 🐾';
+        rankEl.classList.add('bg-amber-500', 'text-white');
+      } else if (stars < 75) {
+        rankEl.innerText = 'Eco Scout 🌲';
+        rankEl.classList.add('bg-emerald-500', 'text-white');
+      } else if (stars < 150) {
+        rankEl.innerText = 'Wildlife Tracker 🔍';
+        rankEl.classList.add('bg-cyan-500', 'text-white');
+      } else {
+        rankEl.innerText = 'Zoologist Expert 👑';
+        rankEl.classList.add('bg-purple-600', 'text-white', 'animate-pulse');
+      }
+    }
+
+    function unlockAnimal(id) {
+      if (!unlockedAnimals.includes(id)) {
+        unlockedAnimals.push(id);
+        localStorage.setItem('unlocked_animals_v3', JSON.stringify(unlockedAnimals));
+        renderStickers();
+      }
+    }
+
+    function renderStickers() {
+      const grid = document.getElementById('sticker-grid');
+      document.getElementById('sticker-ratio').innerText = `${unlockedAnimals.length} / ${ANIMAL_DATABASE.length}`;
+      grid.innerHTML = '';
+
+      ANIMAL_DATABASE.forEach(animal => {
+        const isUnlocked = unlockedAnimals.includes(animal.id);
+        const btn = document.createElement('button');
+        btn.className = `aspect-square p-1 rounded-xl transition-all relative flex flex-col items-center justify-center border-2 ${
+          isUnlocked 
+            ? `${animal.bgColor} ${animal.borderColor} hover:scale-105 active:scale-95 shadow-sm cursor-pointer` 
+            : 'bg-slate-100 border-slate-200 cursor-not-allowed opacity-40'
+        }`;
+        
+        if (isUnlocked) {
+          btn.onclick = () => playPronunciation(animal.id);
+          btn.innerHTML = `
+            <div class="w-full h-full flex flex-col justify-between items-center">
+              <div class="w-full h-[80%]">${animal.svg}</div>
+              <span class="text-[7px] font-black uppercase text-slate-600 block truncate w-full text-center">
+                ${animal.name}
+              </span>
+            </div>
+          `;
+        } else {
+          btn.innerHTML = `<span class="text-sm font-bold text-slate-400">🔒</span>`;
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    // --- NAVEGACIÓN GENERAL ---
+    function changeScreen(screenName) {
+      currentScreen = screenName;
+      // Parar interval de carrera por si acaso
+      clearInterval(rivalInterval);
+
+      // Ocultar todas las pantallas
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-explorer').classList.add('hidden');
+      document.getElementById('screen-race').classList.add('hidden');
+      document.getElementById('screen-puzzle').classList.add('hidden');
+      document.getElementById('screen-spelling').classList.add('hidden');
+      document.getElementById('screen-habitats').classList.add('hidden');
+
+      // Mostrar la seleccionada
+      document.getElementById(`screen-${screenName}`).classList.remove('hidden');
+    }
+
+    // --- EFECTO DE CONFETI EN CANVAS ---
+    let confettiActive = false;
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      let animationFrameId;
+      const particles = [];
+      const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EF4444', '#EC4899', '#8B5CF6'];
+
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -150 - 20,
+          size: Math.random() * 10 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3.5 + 2.5,
+          speedX: Math.random() * 3 - 1.5,
+          rotation: Math.random() * 360,
+          rotationSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.y < canvas.height) {
+            alive = true;
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rotation += p.rotationSpeed;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          }
+        });
+
+        if (alive) {
+          animationFrameId = requestAnimationFrame(draw);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      draw();
+    }
+
+    // --- 1. CONFIGURACIÓN DEL EXPLORADOR ---
+    function initExplorer() {
+      explorerCategory = 'All';
+      filterExplorer('All');
+      changeScreen('explorer');
+    }
+
+    // Filtros de navegación de fauna
+    function filterExplorer(cat) {
+      explorerCategory = cat;
+      // Actualizar botones de UI
+      const btns = document.querySelectorAll('.category-btn');
+      btns.forEach(btn => {
+        if (btn.innerText.includes(cat)) {
+          btn.className = "category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-sky-500 text-white shadow-md";
+        } else {
+          btn.className = "category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200";
+        }
+      });
+
+      if (cat === 'All') {
+        filteredExplorerList = [...ANIMAL_DATABASE];
+      } else {
+        filteredExplorerList = ANIMAL_DATABASE.filter(a => a.category === cat);
+      }
+      explorerIndex = 0;
+      renderCurrentExplorer();
+    }
+
+    function renderCurrentExplorer() {
+      const animal = filteredExplorerList[explorerIndex];
+      if (!animal) return;
+
+      const svgCont = document.getElementById('explorer-svg-container');
+      svgCont.className = `w-36 h-36 sm:w-44 sm:h-44 p-3 rounded-3xl ${animal.bgColor} border-4 ${animal.borderColor} shadow-lg flex items-center justify-center relative transform transition-transform duration-200 hover:scale-[1.02]`;
+      svgCont.innerHTML = animal.svg;
+
+      document.getElementById('explorer-name').innerText = animal.name;
+      document.getElementById('explorer-baby').innerText = animal.babyName;
+      document.getElementById('explorer-fact').innerText = `"${animal.fact}"`;
+      document.getElementById('explorer-habitat').innerText = animal.category;
+    }
+
+    function interactCurrentExplorer() {
+      const animal = filteredExplorerList[explorerIndex];
+      if (!animal) return;
+
+      const svgCont = document.getElementById('explorer-svg-container');
+      svgCont.classList.add('wiggling');
+      playPronunciation(animal.id);
+
+      setTimeout(() => {
+        svgCont.classList.remove('wiggling');
+      }, 500);
+    }
+
+    function navigateExplorer(dir) {
+      explorerIndex += dir;
+      if (explorerIndex < 0) {
+        explorerIndex = filteredExplorerList.length - 1;
+      } else if (explorerIndex >= filteredExplorerList.length) {
+        explorerIndex = 0;
+      }
+      renderCurrentExplorer();
+    }
+
+
+    // --- 2. CONFIGURACIÓN DEL MINIJUEGO DE LA CARRERA ---
+    function initRace() {
+      playerDistance = 0;
+      rivalDistance = 0;
+      raceFinished = false;
+
+      document.getElementById('player-racer').style.left = 'calc(0% - 16px)';
+      document.getElementById('rival-racer').style.left = 'calc(0% - 16px)';
+      document.getElementById('race-gameplay').classList.remove('hidden');
+      document.getElementById('race-finished-panel').classList.add('hidden');
+
+      setupRaceQuestion();
+      changeScreen('race');
+
+      // Loop de movimiento automático para la tortuga rival
+      clearInterval(rivalInterval);
+      rivalInterval = setInterval(() => {
+        if (!raceFinished) {
+          rivalDistance += Math.floor(Math.random() * 8) + 4;
+          if (rivalDistance >= 100) {
+            rivalDistance = 100;
+            finishRace('rival');
+          }
+          document.getElementById('rival-racer').style.left = `calc(${rivalDistance}% - 16px)`;
+        }
+      }, 2000);
+    }
+
+    function setupRaceQuestion() {
+      const correct = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      const filtered = ANIMAL_DATABASE.filter(a => a.id !== correct.id);
+      const shuffled = filtered.sort(() => 0.5 - Math.random());
+      const options = [correct, shuffled[0], shuffled[1], shuffled[2]].sort(() => 0.5 - Math.random());
+
+      raceQuestion = correct;
+      document.getElementById('race-svg-container').innerHTML = correct.svg;
+      document.getElementById('race-sound-btn').onclick = () => playPronunciation(correct.id);
+
+      const optionsGrid = document.getElementById('race-options-grid');
+      optionsGrid.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-slate-50 hover:bg-slate-100 border-b-4 border-slate-300 active:border-b-0 text-slate-800";
+        btn.innerText = opt.name;
+        btn.onclick = () => checkRaceAnswer(opt, btn);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function checkRaceAnswer(selectedOption, clickedBtn) {
+      const buttons = document.querySelectorAll('#race-options-grid button');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedOption.id === raceQuestion.id) {
+        // ¡Correcto! Avanza el jugador
+        clickedBtn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-emerald-500 text-white border-b-4 border-emerald-700 animate-pulse";
+        playerDistance += 25;
+        if (playerDistance >= 100) {
+          playerDistance = 100;
+          finishRace('player');
+        } else {
+          triggerConfetti();
+          playPronunciation(raceQuestion.id);
+          setTimeout(setupRaceQuestion, 1500);
+        }
+        document.getElementById('player-racer').style.left = `calc(${playerDistance}% - 16px)`;
+      } else {
+        // Incorrecto: retroalimentación del error
+        clickedBtn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-rose-500 text-white border-b-4 border-rose-700";
+        // Mostrar cuál era la opción correcta
+        buttons.forEach(btn => {
+          if (btn.innerText.toUpperCase() === raceQuestion.name.toUpperCase()) {
+            btn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-emerald-500 text-white border-b-4 border-emerald-700";
+          }
+        });
+        setTimeout(setupRaceQuestion, 1500);
+      }
+    }
+
+    function finishRace(winner) {
+      raceFinished = true;
+      clearInterval(rivalInterval);
+
+      document.getElementById('race-gameplay').classList.add('hidden');
+      const panel = document.getElementById('race-finished-panel');
+      panel.classList.remove('hidden');
+
+      if (winner === 'player') {
+        document.getElementById('race-icon').innerText = '🏆';
+        document.getElementById('race-title').innerText = 'You Won!';
+        document.getElementById('race-feedback').innerText = 'Spectacular! You are faster than the speedy turtle! Here are +15 Stars!';
+        updateStarsAndRank(15);
+        triggerConfetti();
+      } else {
+        document.getElementById('race-icon').innerText = '🐢';
+        document.getElementById('race-title').innerText = 'Oh No!';
+        document.getElementById('race-feedback').innerText = 'The turtle reached the finish line first! Play again to beat it next time!';
+      }
+    }
+
+    function restartRace() {
+      initRace();
+    }
+
+
+    // --- 3. CONFIGURACIÓN DEL ROMPECABEZAS ---
+    function initPuzzle(level) {
+      puzzleLevel = level;
+      puzzleCompleted = false;
+      selectedPieceIndex = null;
+
+      // Actualizar estilo de los botones de niveles
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`lvl-btn-${i}`);
+        if (i === level) {
+          btn.className = "px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-600 text-white scale-105";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100";
+        }
+      }
+
+      puzzleAnimal = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      
+      const size = level === 1 ? 2 : level === 2 ? 3 : 4;
+      const totalPieces = size * size;
+
+      // Mezclar indices de piezas
+      puzzlePieces = Array.from({ length: totalPieces }, (_, i) => i).sort(() => 0.5 - Math.random());
+
+      document.getElementById('puzzle-completion-card').classList.add('hidden');
+      document.getElementById('puzzle-guide-text').classList.remove('hidden');
+
+      renderPuzzleGrid();
+      changeScreen('puzzle');
+    }
+
+    function renderPuzzleGrid() {
+      const size = puzzleLevel === 1 ? 2 : puzzleLevel === 2 ? 3 : 4;
+      const grid = document.getElementById('puzzle-grid');
+      
+      grid.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+      grid.style.gridTemplateRows = `repeat(${size}, minmax(0, 1fr))`;
+      grid.innerHTML = '';
+
+      puzzlePieces.forEach((pieceVal, slotIndex) => {
+        const isSelected = selectedPieceIndex === slotIndex;
+        const btn = document.createElement('button');
+        btn.className = `overflow-hidden relative transition-all rounded-lg w-full h-full p-0.5 ${
+          isSelected ? 'ring-4 ring-indigo-500 scale-95 z-20 shadow-inner' : 'hover:scale-[1.01]'
+        }`;
+
+        btn.onclick = () => selectPuzzlePiece(slotIndex);
+
+        // Renderizado del pedazo de la imagen desfasada con offsets absolutos
+        btn.innerHTML = `
+          <div class="w-full h-full relative overflow-hidden">
+            <div class="absolute ${puzzleAnimal.bgColor} rounded-lg border border-indigo-100" style="
+              width: ${size * 100}%;
+              height: ${size * 100}%;
+              left: ${-(pieceVal % size) * 100}%;
+              top: ${-Math.floor(pieceVal / size) * 100}%;
+            ">
+              ${puzzleAnimal.svg}
+            </div>
+          </div>
+          ${!puzzleCompleted ? `<span class="absolute bottom-1 right-1 bg-black/65 text-white text-[8px] font-bold px-1 py-0.5 rounded-full z-10 leading-none">${pieceVal + 1}</span>` : ''}
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectPuzzlePiece(slotIndex) {
+      if (puzzleCompleted) return;
+
+      if (selectedPieceIndex === null) {
+        selectedPieceIndex = slotIndex;
+        renderPuzzleGrid();
+      } else {
+        // Intercambiar posiciones de las piezas
+        const temp = puzzlePieces[selectedPieceIndex];
+        puzzlePieces[selectedPieceIndex] = puzzlePieces[slotIndex];
+        puzzlePieces[slotIndex] = temp;
+
+        selectedPieceIndex = null;
+        checkPuzzleCompletion();
+      }
+    }
+
+    function checkPuzzleCompletion() {
+      const size = puzzleLevel === 1 ? 2 : puzzleLevel === 2 ? 3 : 4;
+      const totalPieces = size * size;
+      
+      // Comprobar si el arreglo está ordenado de 0 a totalPieces - 1
+      const isOrdered = puzzlePieces.every((val, index) => val === index);
+
+      if (isOrdered) {
+        puzzleCompleted = true;
+        const addedStars = puzzleLevel === 1 ? 10 : puzzleLevel === 2 ? 20 : 30;
+        updateStarsAndRank(addedStars);
+        triggerConfetti();
+
+        // Mostrar tarjeta final de victoria
+        document.getElementById('puzzle-completion-card').classList.remove('hidden');
+        document.getElementById('puzzle-guide-text').classList.add('hidden');
+        document.getElementById('puzzle-success-text').innerText = puzzleLevel === 3 
+          ? "Spectacular! Ultimate 4x4 Hard Puzzle Cleared! 🏆✨" 
+          : `Awesome! Level ${puzzleLevel} jigsaw solved! +${addedStars} Stars! 🧩🎉`;
+
+        // Acciones botones
+        document.getElementById('puzzle-pronounce-btn').onclick = () => playPronunciation(puzzleAnimal.id);
+        
+        const nextBtn = document.getElementById('puzzle-next-btn');
+        if (puzzleLevel < 3) {
+          nextBtn.innerText = "Next Level ➔";
+          nextBtn.onclick = () => initPuzzle(puzzleLevel + 1);
+        } else {
+          nextBtn.innerText = "Reset ↺";
+          nextBtn.onclick = () => initPuzzle(1);
+        }
+
+        playPronunciation(puzzleAnimal.id);
+        unlockAnimal(puzzleAnimal.id);
+      }
+      renderPuzzleGrid();
+    }
+
+    // Rehacer el rompecabezas con el mismo nivel
+    function reshufflePuzzle() {
+      initPuzzle(puzzleLevel);
+    }
+
+
+    // --- 4. CONFIGURACIÓN DEL MINIJUEGO DE DELETREO (Spelling) ---
+    function initSpelling() {
+      spellingQuestion = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      builtWord = "";
+      spellingCompleted = false;
+
+      document.getElementById('spelling-svg-container').innerHTML = spellingQuestion.svg;
+      document.getElementById('spelling-baby-name').innerText = spellingQuestion.babyName;
+      document.getElementById('spelling-sound-btn').onclick = () => playPronunciation(spellingQuestion.id);
+
+      const targetWord = spellingQuestion.name.toUpperCase();
+      // Revuelve letras
+      scrambledLetters = targetWord.split('').map((letter, idx) => ({
+        id: idx,
+        val: letter,
+        used: false
+      })).sort(() => 0.5 - Math.random());
+
+      document.getElementById('spelling-feedback').classList.add('hidden');
+      renderSpellingWord();
+      renderSpellingBubbles();
+      changeScreen('spelling');
+    }
+
+    function renderSpellingWord() {
+      const container = document.getElementById('spelling-built-word');
+      container.innerHTML = '';
+
+      if (builtWord.length === 0) {
+        container.innerHTML = '<span class="text-xs text-amber-600 font-bold animate-pulse">Tap letters below...</span>';
+      } else {
+        builtWord.split('').map((char) => {
+          const letterSpan = document.createElement('span');
+          letterSpan.className = "text-xl font-black text-amber-900 border-b-4 border-amber-500 px-1 animate-bounce";
+          letterSpan.innerText = char;
+          container.appendChild(letterSpan);
+        });
+      }
+    }
+
+    function renderSpellingBubbles() {
+      const container = document.getElementById('spelling-bubbles');
+      container.innerHTML = '';
+
+      scrambledLetters.forEach(letterObj => {
+        const btn = document.createElement('button');
+        btn.innerText = letterObj.val;
+        btn.disabled = letterObj.used || spellingCompleted;
+        
+        if (letterObj.used) {
+          btn.className = "w-10 h-10 rounded-full font-black text-sm flex items-center justify-center bg-slate-100 border-slate-200 text-slate-300 opacity-40 cursor-not-allowed border-b-2";
+        } else {
+          btn.className = "w-10 h-10 rounded-full font-black text-sm flex items-center justify-center bg-amber-400 hover:bg-amber-500 text-amber-950 border-amber-600 border-b-2 active:border-b-0 transition-all shadow";
+        }
+
+        btn.onclick = () => tapSpellingLetter(letterObj);
+        container.appendChild(btn);
+      });
+    }
+
+    function tapSpellingLetter(letterObj) {
+      if (spellingCompleted) return;
+
+      letterObj.used = true;
+      builtWord += letterObj.val;
+
+      renderSpellingWord();
+      renderSpellingBubbles();
+
+      const targetWord = spellingQuestion.name.toUpperCase();
+      const feedback = document.getElementById('spelling-feedback');
+
+      if (builtWord === targetWord) {
+        spellingCompleted = true;
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] my-1 max-w-sm mx-auto w-full bg-emerald-100 text-emerald-800";
+        feedback.innerText = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)] + " You spelled it! +10 Stars!";
+        feedback.classList.remove('hidden');
+        updateStarsAndRank(10);
+        triggerConfetti();
+        playPronunciation(spellingQuestion.id);
+        renderSpellingBubbles(); // Desactivar burbujas sobrantes
+      } else if (builtWord.length === targetWord.length) {
+        // Palabra terminada pero incorrecta
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] my-1 max-w-sm mx-auto w-full bg-rose-100 text-rose-800";
+        feedback.innerText = `Uh oh! That spelled "${builtWord}". Correct is "${targetWord}". Try again! 💫`;
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function resetSpellingWord() {
+      builtWord = "";
+      spellingCompleted = false;
+      scrambledLetters.forEach(l => l.used = false);
+      document.getElementById('spelling-feedback').classList.add('hidden');
+      renderSpellingWord();
+      renderSpellingBubbles();
+    }
+
+
+    // --- 5. CONFIGURACIÓN DEL CLASIFICADOR DE HÁBITATS ---
+    function initHabitats() {
+      habitatQuestion = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      habitatCompleted = false;
+
+      document.getElementById('habitat-svg-container').innerHTML = habitatQuestion.svg;
+      document.getElementById('habitat-sound-btn').onclick = () => playPronunciation(habitatQuestion.id);
+      document.getElementById('habitat-feedback').classList.add('hidden');
+
+      // Restaurar estilos iniciales de opciones
+      const buttons = document.querySelectorAll('.habitat-opt-btn');
+      buttons.forEach(btn => {
+        btn.disabled = false;
+        if (btn.innerText.includes('SAFARI')) {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-yellow-400 bg-yellow-50 text-yellow-800 hover:bg-yellow-100";
+        } else if (btn.innerText.includes('JUNGLE')) {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100";
+        } else if (btn.innerText.includes('SEA')) {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-blue-400 bg-blue-50 text-blue-800 hover:bg-blue-100";
+        } else {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-pink-400 bg-pink-50 text-pink-800 hover:bg-pink-100";
+        }
+      });
+
+      changeScreen('habitats');
+    }
+
+    function selectHabitat(selected) {
+      if (habitatCompleted) return;
+      habitatCompleted = true;
+
+      const buttons = document.querySelectorAll('.habitat-opt-btn');
+      buttons.forEach(btn => btn.disabled = true);
+
+      const feedback = document.getElementById('habitat-feedback');
+      feedback.classList.remove('hidden');
+
+      if (selected === habitatQuestion.category) {
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] mb-1.5 max-w-sm mx-auto w-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+        feedback.innerText = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)] + " Correct Match! +5 Stars!";
+        
+        updateStarsAndRank(5);
+        triggerConfetti();
+        playPronunciation(habitatQuestion.id);
+
+        // Resaltar en verde la opción correcta
+        buttons.forEach(btn => {
+          if (btn.innerText.includes(selected.toUpperCase())) {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 bg-emerald-500 text-white border-emerald-600 scale-105 shadow-md";
+          } else {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 opacity-40";
+          }
+        });
+      } else {
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] mb-1.5 max-w-sm mx-auto w-full bg-rose-100 text-rose-800 border border-rose-300";
+        feedback.innerText = `Nice try! The ${habitatQuestion.name} actually lives in the ${habitatQuestion.category}! 🐾`;
+
+        // Resaltar seleccionado en rojo y correcto en verde para fines pedagógicos
+        buttons.forEach(btn => {
+          if (btn.innerText.includes(habitatQuestion.category.toUpperCase())) {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 bg-emerald-500 text-white border-emerald-600 shadow-md";
+          } else if (btn.innerText.includes(selected.toUpperCase())) {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 bg-rose-500 text-white border-rose-600 opacity-80";
+          } else {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 opacity-40";
+          }
+        });
+      }
+    }
+
+
+    // --- CARGA INICIAL ---
+    window.onload = () => {
+      // Sincronizar UI al inicio
+      updateStarsAndRank(0);
+      renderStickers();
+    };
+  </script>
+</body>
+</html>
